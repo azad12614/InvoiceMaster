@@ -19,9 +19,10 @@ import { toast } from "sonner";
 
 interface iAppProps {
   id: string;
+  status: string;
 }
 
-export default function InvoiceActions({ id }: iAppProps) {
+export default function InvoiceActions({ id, status }: iAppProps) {
   const handleSendReminder = () => {
     toast.promise(
       fetch(`/api/email/${id}`, {
@@ -60,15 +61,17 @@ export default function InvoiceActions({ id }: iAppProps) {
           <Mail className="size-4 mr-2" /> Reminder Email
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
-          <Link href={""}>
+          <Link href={`/dashboard/invoices/${id}/delete`}>
             <Trash className="size-4 mr-2" /> Delete Invoice
           </Link>
         </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link href={""}>
-            <CheckCircle className="size-4 mr-2" /> Mark as Paid
-          </Link>
-        </DropdownMenuItem>
+        {status !== "PAID" && (
+          <DropdownMenuItem asChild>
+            <Link href={`/dashboard/invoices/${id}/paid`}>
+              <CheckCircle className="size-4 mr-2" /> Mark as Paid
+            </Link>
+          </DropdownMenuItem>
+        )}
       </DropdownMenuContent>
     </DropdownMenu>
   );

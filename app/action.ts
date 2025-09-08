@@ -82,7 +82,7 @@ export async function createInvoice(prevState: any, formData: FormData) {
     .send({
       from: sender,
       to: recipients,
-      template_uuid: "2976b559-5ea4-445e-874a-b78bb252ce81",
+      template_uuid: "3cda5fe7-eb86-41ed-8b6c-8058a9bfd576",
       template_variables: {
         clientName: data.clientName,
         invoiceNumber: data.invoiceNumber,
@@ -144,7 +144,7 @@ export async function editInvoice(prevState: any, formData: FormData) {
     .send({
       from: sender,
       to: recipients,
-      template_uuid: "d99c6e28-16b7-4374-8848-fc3c43928a2e",
+      template_uuid: "638eb6ca-1fa7-45e0-8b85-88097cd53e4c",
       template_variables: {
         clientName: data.clientName,
         invoiceNumber: data.invoiceNumber,
@@ -160,5 +160,32 @@ export async function editInvoice(prevState: any, formData: FormData) {
     .catch(console.error);
 
   // return submission.reply();
+  return redirect("/dashboard/invoices");
+}
+
+export async function DeleteInvoice(invoiceId: string) {
+  const session = await requireUser();
+  const data = await prisma.invoice.delete({
+    where: {
+      userId: session.user?.id,
+      id: invoiceId,
+    },
+  });
+
+  return redirect("/dashboard/invoices");
+}
+
+export async function MarkAsPaidAction(invoiceId: string) {
+  const session = await requireUser();
+  const data = await prisma.invoice.update({
+    where: {
+      userId: session.user?.id,
+      id: invoiceId,
+    },
+    data: {
+      status: "PAID",
+    },
+  });
+
   return redirect("/dashboard/invoices");
 }

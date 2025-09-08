@@ -132,7 +132,7 @@ export default async function DashboardLayout({
           </main>
         </div>
       </div>
-      <Toaster richColors position="top-center" closeButton />
+      <Toaster richColors position="top-center" closeButton theme="light" />
     </>
   );
 }

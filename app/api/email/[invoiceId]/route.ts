@@ -1,7 +1,6 @@
 import prisma from "@/app/utils/db";
 import { requireUser } from "@/app/utils/hooks";
 import { emailClient } from "@/app/utils/mailtrap";
-import { error } from "console";
 import { NextResponse } from "next/server";
 
 export async function POST(
@@ -39,7 +38,7 @@ export async function POST(
     emailClient.send({
       from: sender,
       to: recipients,
-      template_uuid: "736dee6f-3ccb-4f00-ae41-f4ba7abd4389",
+      template_uuid: "e3df4d17-a3ae-4673-9e92-fd3ab04cab67",
       template_variables: {
         first_name: invoiceData.clientName,
         company_info_address: invoiceData.clientAddress,

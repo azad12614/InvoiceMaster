@@ -64,7 +64,7 @@ export async function InvoiceList() {
             </TableCell>
             <TableCell>{invoice.createAt.toDateString()}</TableCell>
             <TableCell className="text-right">
-              <InvoiceActions id={invoice.id} />
+              <InvoiceActions id={invoice.id} status={invoice.status} />
             </TableCell>
           </TableRow>
         ))}
