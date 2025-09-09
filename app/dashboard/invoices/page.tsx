@@ -7,12 +7,14 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { PlusIcon } from "lucide-react";
+import { Skeleton } from "@/components/ui/skeleton";
+import { PlusCircle } from "lucide-react";
 import Link from "next/link";
+import { Suspense } from "react";
 
-export default function InvoicesRoute() {
+export default async function InvoicesRoute() {
   return (
-    <div>
+    <>
       <Card>
         <CardHeader>
           <div className="flex items-center justify-between">
@@ -26,14 +28,22 @@ export default function InvoicesRoute() {
               href="/dashboard/invoices/create"
               className={buttonVariants({})}
             >
-              <PlusIcon /> Create Invoice
+              <PlusCircle /> Create Invoice
             </Link>
           </div>
         </CardHeader>
         <CardContent>
-          <InvoiceList />
+          <Suspense
+            fallback={
+              <>
+                <Skeleton className="w-full h-[500px]" />
+              </>
+            }
+          >
+            <InvoiceList />
+          </Suspense>
         </CardContent>
       </Card>
-    </div>
+    </>
   );
 }
