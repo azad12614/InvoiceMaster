@@ -1,10 +1,12 @@
 import Link from "next/link";
+import { Navbar } from "./components/Navbar";
+import { Hero } from "./components/Hero";
 
 export default function Home() {
   return (
-    <div>
-      <h1>Hello main page</h1>
-      <Link href={"/login"}>login</Link>
-    </div>
+    <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Navbar />
+      <Hero />
+    </main>
   );
 }
