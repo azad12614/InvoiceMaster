@@ -1,0 +1,7 @@
+# Store text files with LF in the repository.
+* text=auto eol=lf
+
+# Keep binaries untouched.
+*.ico binary
+*.png binary
+*.woff2 binary

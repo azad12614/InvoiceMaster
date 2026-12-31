@@ -1,0 +1,53 @@
+https://nextjs.org/
+https://pnpm.io/installation#using-npm
+https://authjs.dev/
+https://mailtrap.io/
+https://l.rw.rw/jan_marshal
+
+jspdf
+
+https://www.npmjs.com/package/jspdf
+
+https://www.postgresql.org/download/
+
+https://www.prisma.io/docs/orm
+
+https://ui.shadcn.com/docs/installation
+
+https://tailwindcss.com/
+
+https://www.radix-ui.com/?ref=DevHub
+
+
+pnpm create next-app@latest
+pnpm dlx shadcn@latest init
+pnpm dlx shadcn@latest add button
+pnpm dlx shadcn@latest add card
+pnpm dlx shadcn@latest add label
+pnpm dlx shadcn@latest add input
+pnpm add next-auth@beta
+npx auth secret
+pnpm add nodemailer
+
+pnpm add @prisma/client @auth/prisma-adapter
+pnpm add prisma --save-dev
+pnpm dlx prisma init
+
+https://authjs.dev/getting-started/adapters/mongodb
+https://conform.guide/
+https://zod.dev/
+pnpm install @conform-to/react @conform-to/zod --save
+pnpm i zod
+pnpm dlx prisma db push
+pnpm dlx prisma studio
+https://github.com/railsware/mailtrap-nodejs
+pnpm i mailtrap
+
+https://www.npmjs.com/package/jspdf
+pnpm i jspdf
+
+https://bg.ibelick.com/
+
+https://magicui.des
+
+yt: https://youtu.be/AH3xlNuui_A?si=H8pUZq72RHoDHkpJ
